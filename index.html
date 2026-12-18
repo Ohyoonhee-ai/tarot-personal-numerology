@@ -95,7 +95,7 @@
 
   <div class="form">
     <div class="field"><label for="name">내담자 성명</label><input id="name" type="text" placeholder="홍길동" maxlength="20"></div>
-    <div class="field"><label for="birth">생년월일</label><input id="birth" type="text" inputmode="numeric" placeholder="예: 19781001" maxlength="10" autocomplete="off" style="width:160px"></div>
+    <div class="field"><label for="birth">생년월일</label><input id="birth" type="text" inputmode="numeric" placeholder="예: 20000101" maxlength="10" autocomplete="off" style="width:160px"></div>
     <div class="field"><label for="year">상담 연도</label><input id="year" type="number" min="1900" max="2200"></div>
     <button id="go">차트 보기</button>
   </div>
@@ -231,7 +231,7 @@ function render() {
   const err = document.getElementById("err");
   err.textContent = "";
   const digits = val.replace(/\D/g, "");
-  if (digits.length !== 8) { err.textContent = "생년월일 8자리를 입력해 주세요. (예: 19781001)"; return; }
+  if (digits.length !== 8) { err.textContent = "생년월일 8자리를 입력해 주세요. (예: 20000101)"; return; }
   const y = +digits.slice(0, 4), m = +digits.slice(4, 6), d = +digits.slice(6, 8);
   const dt = new Date(y, m - 1, d);
   if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) { err.textContent = "없는 날짜예요. 다시 확인해 주세요."; return; }
