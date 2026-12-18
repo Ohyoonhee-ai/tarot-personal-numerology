@@ -457,12 +457,12 @@ const imgsReady = root => Promise.all([...root.querySelectorAll("img")].map(i =>
 function pdfPages({ name, y, m, d, Y }) {
   const soul = soulCard(y, m, d), door = doorCard(m, d), pers = personalityCard(y, m, d), yc = yearCard(Y, m, d);
   const who = name ? `<b>${esc(name)} 님</b>의 ` : "";
-  const head = (t) => `<div class="ph-top"><div class="ph-t">${who}${t}</div><div class="ph-s">${y}. ${m}. ${d}.생 · 상담 연도 ${Y}년</div></div>`;
+  const head = (t) => `<div class="ph-top"><div class="ph-t">${who}${t}</div><div class="ph-s">${y}년 ${m}월 ${d}일생 · 상담 연도 ${Y}년</div></div>`;
   const mini = (label, n, cls = "") => `<div class="mc ${cls}"><img src="cards/art/${String(n).padStart(2,"0")}.jpg" alt=""><div><small>${label}</small><b>${n}</b> ${cardName(n)}</div></div>`;
   const slide = (label, n, img, cls = "") => `<div class="sl ${cls}"><div class="sl-h"><span>${label}</span><span>${n}번 ${cardName(n)}</span></div><img src="${img}" alt=""></div>`;
   const p1 = `<div class="pg">
       <div class="p1-top">
-        <div class="ttl"><div class="ph-t">${who}퍼스널 아르카나 리포트</div><div class="ph-s">유니버셜웨이트타로 퍼스널 수비학 차트 · ${y}. ${m}. ${d}.생 · 상담 연도 ${Y}년</div></div>
+        <div class="ttl"><div class="ph-t">${who}퍼스널 아르카나 리포트</div><div class="ph-s">유니버셜웨이트타로 퍼스널 수비학 차트 · ${y}년 ${m}월 ${d}일생 · 상담 연도 ${Y}년</div></div>
         <div class="minis">${mini("① 영혼", soul)}${mini("② 문", door)}${mini("③ 성격", pers)}${mini(`④ ${Y} 연도`, yc, "y")}</div>
       </div>
       <div class="slides">
