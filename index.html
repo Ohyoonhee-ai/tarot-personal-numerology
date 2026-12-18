@@ -161,18 +161,41 @@
   #busy small { font-weight: 400; opacity: .8; }
   .spin { width: 42px; height: 42px; border: 4px solid rgba(255,255,255,.3); border-top-color: #f0cf7a; border-radius: 50%; margin: 0 auto 14px; animation: sp 1s linear infinite; }
   @keyframes sp { to { transform: rotate(360deg); } }
-  #pdfStage { position: fixed; left: -12000px; top: 0; width: 1000px; background: #fff; }
-  #pdfStage .layout { display: block; }
-  #pdfStage .sum { grid-template-columns: 1.3fr .8fr .5fr .5fr .9fr 2fr 1.3fr 1.3fr 2fr; }
-  #pdfStage .sum .h { display: flex; }
-  #pdfStage .sum > div::before { content: none; }
-  #pdfStage .years { grid-template-columns: 1fr 1fr; margin-top: 0; padding-top: 8px; background: #fff; }
-  #pdfStage .years table { font-size: 12px; }
-  #pdfStage .years th, #pdfStage .years td { padding: 3px 6px; }
-  #pdfStage .years caption { font-size: 13px; }
-  #pdfStage .pdf-head { text-align: center; padding: 18px 0 14px; }
-  #pdfStage .pdf-head .t { font-size: 26px; font-weight: 800; color: var(--navy); }
-  #pdfStage .pdf-head .s { font-size: 16px; color: #555; margin-top: 4px; }
+  /* PDF 전용 3쪽 (가로 A4 1123x794) */
+  #pdfStage { position: fixed; left: -12000px; top: 0; }
+  #pdfStage .pg { width: 1123px; height: 794px; background: #fff; padding: 22px 24px; overflow: hidden; display: flex; flex-direction: column; gap: 10px; }
+  #pdfStage .ph-top, #pdfStage .p1-top { display: flex; justify-content: space-between; align-items: center; background: var(--navy); color: #fff; border-radius: 8px; padding: 9px 16px; }
+  #pdfStage .ph-t { font-size: 19px; font-weight: 800; }
+  #pdfStage .ph-t b { color: #f0cf7a; }
+  #pdfStage .ph-s { font-size: 13px; color: #cfd2ea; margin-top: 2px; }
+  #pdfStage .p1-top { padding: 8px 12px 8px 16px; }
+  #pdfStage .minis { display: flex; gap: 8px; }
+  #pdfStage .mc { display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,.1); border-radius: 6px; padding: 4px 8px 4px 4px; font-size: 13px; white-space: nowrap; }
+  #pdfStage .mc.y { background: rgba(240,207,122,.25); }
+  #pdfStage .mc img { width: 30px; border-radius: 3px; }
+  #pdfStage .mc small { display: block; font-size: 10.5px; color: #cfd2ea; }
+  #pdfStage .mc b { font-size: 16px; color: #f0cf7a; }
+  #pdfStage .slides { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+  #pdfStage .sl { border: 1px solid var(--line); }
+  #pdfStage .sl-h { display: flex; justify-content: space-between; background: var(--navy2); color: #fff; font-size: 12.5px; font-weight: 700; padding: 4px 10px; }
+  #pdfStage .sl.y .sl-h { background: #b08a35; }
+  #pdfStage .sl img { display: block; width: 100%; }
+  #pdfStage .p2 { display: grid; grid-template-columns: 580px 1fr; gap: 14px; flex: 1; }
+  #pdfStage .chart { margin: 0 0 8px; padding: 4px 6px 0; }
+  #pdfStage .chart h3 { font-size: 13.5px; margin: 2px 0 0; }
+  #pdfStage .side { display: flex; flex-direction: column; gap: 7px; font-size: 12.5px; }
+  #pdfStage .box { border: 1px solid #e3cf9a; border-radius: 8px; overflow: hidden; }
+  #pdfStage .box .bh { background: #b08a35; color: #fff; font-weight: 700; padding: 6px 10px; font-size: 14px; }
+  #pdfStage .box .bb { background: var(--gold-bg); padding: 8px 10px; line-height: 1.6; }
+  #pdfStage .bh2 { font-weight: 800; color: var(--navy); font-size: 14px; margin-top: 4px; }
+  #pdfStage .pt2 { border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; line-height: 1.5; }
+  #pdfStage .pt2 .k { font-weight: 700; color: #333; }
+  #pdfStage .yt { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  #pdfStage .pg.p3 { padding: 16px 24px; gap: 8px; }
+  #pdfStage .yt .cap { font-weight: 700; font-size: 12px; padding: 0 0 3px; color: var(--navy); }
+  #pdfStage .yt table { font-size: 10px; }
+  #pdfStage .yt th, #pdfStage .yt td { padding: 1px 5px; white-space: nowrap; line-height: 1.2; }
+  #pdfStage .yt tr.focus td { background: var(--gold-bg); }
 
   @media print {
     .hero, #intro, .form-wrap, .error, .legend { display: none; }
@@ -430,6 +453,50 @@ const imgsReady = root => Promise.all([...root.querySelectorAll("img")].map(i =>
   return i.complete && i.naturalWidth ? null : new Promise(r => { i.onload = i.onerror = r; });
 }));
 
+// PDF 3쪽 구성 (가로 A4 = 1123 x 794px)
+function pdfPages({ name, y, m, d, Y }) {
+  const soul = soulCard(y, m, d), door = doorCard(m, d), pers = personalityCard(y, m, d), yc = yearCard(Y, m, d);
+  const who = name ? `<b>${esc(name)} 님</b>의 ` : "";
+  const head = (t) => `<div class="ph-top"><div class="ph-t">${who}${t}</div><div class="ph-s">${y}. ${m}. ${d}.생 · 상담 연도 ${Y}년</div></div>`;
+  const mini = (label, n, cls = "") => `<div class="mc ${cls}"><img src="cards/art/${String(n).padStart(2,"0")}.jpg" alt=""><div><small>${label}</small><b>${n}</b> ${cardName(n)}</div></div>`;
+  const slide = (label, n, img, cls = "") => `<div class="sl ${cls}"><div class="sl-h"><span>${label}</span><span>${n}번 ${cardName(n)}</span></div><img src="${img}" alt=""></div>`;
+  const p1 = `<div class="pg">
+      <div class="p1-top">
+        <div class="ttl"><div class="ph-t">${who}퍼스널 아르카나 리포트</div><div class="ph-s">유니버셜웨이트타로 퍼스널 수비학 차트 · ${y}. ${m}. ${d}.생 · 상담 연도 ${Y}년</div></div>
+        <div class="minis">${mini("① 영혼", soul)}${mini("② 문", door)}${mini("③ 성격", pers)}${mini(`④ ${Y} 연도`, yc, "y")}</div>
+      </div>
+      <div class="slides">
+        ${slide("① 영혼 카드 (내면·본성)", soul, pImg(soul))}
+        ${slide("② 문 카드 (잠재·대외모습)", door, pImg(door))}
+        ${slide("③ 성격 카드 (인생설계)", pers, pImg(pers))}
+        ${slide(`④ ${Y}년 연도 카드`, yc, yImg(yc), "y")}
+      </div>
+    </div>`;
+  const p2 = `<div class="pg">
+      ${head("생애 3단계 연도카드 흐름 (1~90세 | ◆ 전환점 ▲ 주의할 해)")}
+      <div class="p2">
+        <div class="charts">
+          ${chart("① 전반기 흐름", y, m, d, 1, 30, Y)}
+          ${chart("② 중반기 흐름", y, m, d, 31, 60, Y)}
+          ${chart("③ 후반기 흐름", y, m, d, 61, 90, Y)}
+        </div>
+        <div class="side">
+          <div class="box y"><div class="bh">${Y}년 연도 카드 · ${yc}번 ${cardName(yc)}</div><div class="bb"><b>${MASTER[yc][4]}</b><br>${MASTER[yc][5]}</div></div>
+          <div class="bh2">📌 전환점(10·13번) & 주의할 해(15·16·18번) 상담 포인트</div>
+          ${POINTS.map(p => `<div class="pt2"><div class="${p[0].startsWith("★") ? "t-turn" : "t-warn"}">${p[0]} · ${p[1]}</div><div class="k">${p[2]}</div><div>${p[3]}</div></div>`).join("")}
+        </div>
+      </div>
+    </div>`;
+  const p3 = `<div class="pg p3">
+      ${head("연도카드 흐름표 (1세 ~ 90세 | ★ 전환점 10·13번 ▲ 주의할 해 15·16·18번)")}
+      <div class="yt">
+        <div><div class="cap">전반기 연도카드 흐름 (1세 ~ 45세)</div>${yearTable(y, m, d, 1, 45, Y)}</div>
+        <div><div class="cap">후반기 연도카드 흐름 (46세 ~ 90세)</div>${yearTable(y, m, d, 46, 90, Y)}</div>
+      </div>
+    </div>`;
+  return p1 + p2 + p3;
+}
+
 async function savePdf() {
   if (!last) return;
   const btn = document.getElementById("pdfBtn");
@@ -440,38 +507,23 @@ async function savePdf() {
     await loadScript("https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js");
     await loadScript("https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js");
 
-    // 화면 크기와 상관없이 같은 모양으로 찍기 위해 폭 1000px 복사본을 화면 밖에 만든다
+    // 가로 A4 3쪽 전용 화면을 화면 밖에 만들어 쪽마다 한 장씩 찍는다
     const { name, y, m, d, Y } = last;
     stage = document.createElement("div");
     stage.id = "pdfStage";
-    stage.innerHTML = `<div class="pdf-head">
-        <div class="t">유니버셜웨이트타로 퍼스널 수비학 차트</div>
-        <div class="s">${name ? esc(name) + " 님 · " : ""}${y}년 ${m}월 ${d}일생 · 상담 연도 ${Y}년</div>
-      </div>` + document.getElementById("result").innerHTML;
-    stage.querySelectorAll(".toolbar, .legend, #yearPick").forEach(e => e.remove());
+    stage.innerHTML = pdfPages(last);
     document.body.appendChild(stage);
     await imgsReady(stage);
     if (document.fonts) await document.fonts.ready;
 
     const { jsPDF } = window.jspdf;
-    const pdf = new jsPDF("p", "mm", "a4");
-    const M = 10, PW = 210 - M * 2, PH = 297 - M * 2;
-    let top = M;
-    const blocks = [...stage.querySelectorAll(".pdf-head, .sum, .bar, .panel, .chart, table.points, .years")];
-    const shots = [];
-    for (const el of blocks) {
-      const canvas = await html2canvas(el, { scale: 2, backgroundColor: "#ffffff", useCORS: true, logging: false });
-      let w = PW, h = canvas.height * w / canvas.width;
-      if (h > PH) { h = PH; w = canvas.width * h / canvas.height; }
-      shots.push({ canvas, w, h, bar: el.classList.contains("bar") });
+    const pdf = new jsPDF("l", "mm", "a4");
+    const pages = [...stage.querySelectorAll(".pg")];
+    for (let i = 0; i < pages.length; i++) {
+      const canvas = await html2canvas(pages[i], { scale: 2, backgroundColor: "#ffffff", useCORS: true, logging: false });
+      if (i) pdf.addPage();
+      pdf.addImage(canvas.toDataURL("image/jpeg", 0.9), "JPEG", 0, 0, 297, 210);
     }
-    shots.forEach((s, i) => {
-      // 제목 줄은 바로 다음 내용과 같은 쪽에 두기
-      const need = s.bar && shots[i + 1] ? Math.min(s.h + 1 + shots[i + 1].h, PH) : s.h;
-      if (top + need > M + PH && top > M) { pdf.addPage(); top = M; }
-      pdf.addImage(s.canvas.toDataURL("image/jpeg", 0.9), "JPEG", M + (PW - s.w) / 2, top, s.w, s.h);
-      top += s.h + (s.bar ? 1 : 4);
-    });
     const file = `${name ? name + "_" : ""}퍼스널타로_${y}${String(m).padStart(2,"0")}${String(d).padStart(2,"0")}_${Y}.pdf`;
     pdf.save(file.replace(/[\\/:*?"<>|]/g, ""));
   } catch (e) {
