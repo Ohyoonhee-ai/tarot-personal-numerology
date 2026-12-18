@@ -334,6 +334,7 @@ function render() {
 
   const soul = soulCard(y, m, d), door = doorCard(m, d), pers = personalityCard(y, m, d), yc = yearCard(Y, m, d);
   const who = name ? esc(name) + " 님" : "-";
+  const whoP = name ? `<span style="color:#f0cf7a">${esc(name)} 님</span>의 ` : "";
   const card = (l, n, cls = "") => `<div class="card ${cls}" data-l="${l}"><img src="cards/art/${String(n).padStart(2,"0")}.jpg" alt=""><b>${n}</b><span>${cardName(n)}</span></div>`;
   document.getElementById("intro").style.display = "none";
 
@@ -347,14 +348,14 @@ function render() {
 
     <div class="layout">
       <div>
-        <div class="bar">🔮 퍼스널 아르카나 상세 그림카드 해설 (성격·연도 슬라이드)</div>
+        <div class="bar">🔮 ${whoP}퍼스널 아르카나 상세 그림카드 해설 (성격·연도 슬라이드)</div>
         ${panel("① 영혼 카드 해설 (성격시트)", soul, pImg(soul))}
         ${panel("② 문 카드 해설 (성격시트)", door, pImg(door))}
         ${panel("③ 성격 카드 해설 (성격시트)", pers, pImg(pers))}
         ${panel(`④ ${Y}년 연도 카드 (연도시트)`, yc, yImg(yc), true)}
       </div>
       <div>
-        <div class="bar">📈 생애 3단계 연도카드 흐름 (1~90세 | ◆ 전환점 ▲ 주의할 해)</div>
+        <div class="bar">📈 ${whoP}생애 3단계 연도카드 흐름 (1~90세 | ◆ 전환점 ▲ 주의할 해)</div>
         ${chart("① 전반기 흐름", y, m, d, 1, 30, Y)}
         ${chart("② 중반기 흐름", y, m, d, 31, 60, Y)}
         ${chart("③ 후반기 흐름", y, m, d, 61, 90, Y)}
@@ -363,12 +364,12 @@ function render() {
       </div>
     </div>
 
-    <div class="bar">📌 전환점(10·13번) & 주의해야 할 해(15·16·18번) 핵심 상담 포인트</div>
+    <div class="bar">📌 ${whoP}전환점(10·13번) & 주의해야 할 해(15·16·18번) 핵심 상담 포인트</div>
     <table>
       ${POINTS.map(p => `<tr><td class="c ${p[0].startsWith("★") ? "t-turn" : "t-warn"}">${p[0]}</td><td class="c">${p[1]}</td><td class="c">${p[2]}</td><td>${p[3]}</td></tr>`).join("")}
     </table>
 
-    <div class="bar">📋 연도카드 흐름표 (1세 ~ 90세)</div>
+    <div class="bar">📋 ${whoP}연도카드 흐름표 (1세 ~ 90세)</div>
     <div class="years">
       <div><table><caption style="padding:6px;font-weight:700">전반기 연도카드 흐름 (1세 ~ 45세)</caption>${yearTable(y, m, d, 1, 45, Y).slice(7)}</div>
       <div><table><caption style="padding:6px;font-weight:700">후반기 연도카드 흐름 (46세 ~ 90세) | ★ 전환점(10·13) ▲ 주의할 해(15·16·18)</caption>${yearTable(y, m, d, 46, 90, Y).slice(7)}</div>
