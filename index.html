@@ -83,23 +83,117 @@
   #zoom.on { display: flex; }
   #zoom img { max-width: 100%; max-height: 100%; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
 
+  /* ===== 첫 화면 ===== */
+  .hero {
+    position: relative; overflow: hidden; text-align: center; color: #fff;
+    background: radial-gradient(ellipse at 50% 120%, #4b3a8c 0%, #23234d 45%, #141833 100%);
+    padding: 54px 18px 120px;
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .8;
+    background-image:
+      radial-gradient(1.5px 1.5px at 8% 20%, #fff, transparent), radial-gradient(1px 1px at 18% 70%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 28% 35%, #ffe7a8, transparent), radial-gradient(1px 1px at 38% 12%, #fff, transparent),
+      radial-gradient(1px 1px at 52% 58%, #fff, transparent), radial-gradient(1.5px 1.5px at 63% 22%, #fff, transparent),
+      radial-gradient(1px 1px at 72% 80%, #ffe7a8, transparent), radial-gradient(1.5px 1.5px at 83% 40%, #fff, transparent),
+      radial-gradient(1px 1px at 92% 15%, #fff, transparent), radial-gradient(1px 1px at 96% 66%, #fff, transparent),
+      radial-gradient(1px 1px at 4% 88%, #fff, transparent), radial-gradient(1.5px 1.5px at 46% 90%, #fff, transparent);
+    animation: twinkle 4s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle { from { opacity: .45; } to { opacity: 1; } }
+  .hero .eyebrow { display: inline-block; font-size: 13px; letter-spacing: 3px; color: #e9cf8a; border: 1px solid rgba(233,207,138,.5); border-radius: 999px; padding: 4px 14px; margin-bottom: 14px; }
+  .hero h1 { color: #fff; font-size: clamp(26px, 4.5vw, 40px); margin: 0 0 10px; letter-spacing: -0.5px; }
+  .hero h1 em { font-style: normal; color: #f0cf7a; }
+  .hero p.sub { margin: 0 auto; max-width: 560px; color: #cfd2ea; font-size: 16px; }
+  .fan { position: relative; height: 210px; margin: 34px auto 0; max-width: 520px; }
+  .fan img {
+    position: absolute; left: 50%; bottom: 0; width: 112px; border-radius: 9px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.45); transform-origin: 50% 110%;
+    transition: transform .35s ease;
+  }
+  .fan img:nth-child(1) { transform: translateX(-50%) rotate(-28deg); }
+  .fan img:nth-child(2) { transform: translateX(-50%) rotate(-14deg); }
+  .fan img:nth-child(3) { transform: translateX(-50%) rotate(0deg) translateY(-14px); z-index: 2; }
+  .fan img:nth-child(4) { transform: translateX(-50%) rotate(14deg); }
+  .fan img:nth-child(5) { transform: translateX(-50%) rotate(28deg); }
+  .fan:hover img:nth-child(1) { transform: translateX(-50%) rotate(-34deg) translateY(-6px); }
+  .fan:hover img:nth-child(2) { transform: translateX(-50%) rotate(-17deg) translateY(-10px); }
+  .fan:hover img:nth-child(3) { transform: translateX(-50%) translateY(-24px); }
+  .fan:hover img:nth-child(4) { transform: translateX(-50%) rotate(17deg) translateY(-10px); }
+  .fan:hover img:nth-child(5) { transform: translateX(-50%) rotate(34deg) translateY(-6px); }
+
+  .form-wrap { max-width: 980px; margin: -78px auto 0; padding: 0 18px; position: relative; z-index: 3; }
+  .form-wrap .form { box-shadow: 0 18px 40px rgba(20,24,51,.18); border: 0; border-radius: 18px; padding: 24px 22px; }
+  .form-wrap .form-title { width: 100%; text-align: center; font-weight: 700; color: var(--navy); font-size: 17px; margin-bottom: 4px; }
+  .form-wrap input { padding: 12px 14px; }
+  .form-wrap input:focus { outline: 2px solid var(--gold); border-color: transparent; }
+  .form-wrap button { padding: 13px 28px; background: linear-gradient(135deg, #2b2f63, #4b3a8c); }
+  .form-wrap button:hover { filter: brightness(1.15); }
+
+  #intro { max-width: 1080px; margin: 24px auto 0; padding: 0 18px 30px; }
+  #intro h2 { text-align: center; color: var(--navy); font-size: 21px; margin: 18px 0 6px; }
+  #intro .lead { text-align: center; color: var(--muted); margin: 0 0 20px; }
+  .feat { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  @media (max-width: 900px) { .feat { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .feat { grid-template-columns: 1fr; } }
+  .feat > div { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px 18px; }
+  .feat .no { display: inline-flex; width: 34px; height: 34px; border-radius: 50%; align-items: center; justify-content: center; background: #eceaf8; color: #4b3a8c; font-weight: 800; margin-bottom: 10px; }
+  .feat > div.y .no { background: var(--gold-bg); color: #8a6512; }
+  .feat h3 { margin: 0 0 6px; font-size: 16.5px; color: var(--navy); }
+  .feat p { margin: 0; color: #4a4f63; font-size: 14px; }
+  .flow { margin-top: 14px; background: linear-gradient(135deg, #1f2a44, #33306b); color: #fff; border-radius: 16px; padding: 20px 22px; display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+  .flow .ic { font-size: 34px; }
+  .flow h3 { margin: 0 0 4px; font-size: 17px; color: #f0cf7a; }
+  .flow p { margin: 0; color: #d6d8ee; font-size: 14.5px; }
+  .flow .marks { margin-left: auto; display: flex; gap: 10px; flex-wrap: wrap; }
+  .flow .marks span { background: rgba(255,255,255,.1); border-radius: 999px; padding: 5px 12px; font-size: 13.5px; white-space: nowrap; }
+
+  .sum .card img { width: 46px; border-radius: 4px; margin: 0 auto 4px; box-shadow: 0 2px 6px rgba(0,0,0,.2); }
+
   @media print {
-    .form, .error, .legend { display: none; }
+    .hero, #intro, .form-wrap, .error, .legend { display: none; }
     body { background: #fff; }
   }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>유니버셜웨이트타로 퍼스널 수비학 차트</h1>
+<header class="hero">
+  <div class="eyebrow">UNIVERSAL WAITE TAROT</div>
+  <h1>생년월일로 읽는 <em>나의 타로 카드</em></h1>
+  <p class="sub">퍼스널 수비학으로 영혼·문·성격 카드와 올해의 연도 카드,<br>1세부터 90세까지의 인생 흐름을 한눈에 살펴보세요.</p>
+  <div class="fan" aria-hidden="true">
+    <img src="cards/art/02.jpg" alt=""><img src="cards/art/10.jpg" alt=""><img src="cards/art/21.jpg" alt=""><img src="cards/art/17.jpg" alt=""><img src="cards/art/19.jpg" alt="">
+  </div>
+</header>
 
+<div class="form-wrap">
   <div class="form">
+    <div class="form-title">🔮 생년월일을 입력해 주세요</div>
     <div class="field"><label for="name">내담자 성명</label><input id="name" type="text" placeholder="홍길동" maxlength="20"></div>
     <div class="field"><label for="birth">생년월일</label><input id="birth" type="text" inputmode="numeric" placeholder="예: 20000101" maxlength="10" autocomplete="off" style="width:160px"></div>
     <div class="field"><label for="year">상담 연도</label><input id="year" type="number" min="1900" max="2200"></div>
     <button id="go">차트 보기</button>
   </div>
+</div>
+
+<div class="wrap" style="padding-top:12px">
   <div class="error" id="err"></div>
+
+  <section id="intro">
+    <h2>4장의 카드로 보는 나</h2>
+    <p class="lead">생년월일 숫자를 더해 메이저 아르카나 22장 중 나에게 맞는 카드를 찾아요.</p>
+    <div class="feat">
+      <div><span class="no">①</span><h3>영혼 카드 · 내면·본성</h3><p>내면의 깊은 본성(정체성)이며 삶의 목적, 세상에 스스로를 표현하는 방식 등을 나타냄</p></div>
+      <div><span class="no">②</span><h3>문 카드 · 잠재·대외 모습</h3><p>사회, 대외적으로 보여지길 원하는 나의 모습(내면에 잠재되어 있는 또 하나의 성격)</p></div>
+      <div><span class="no">③</span><h3>성격 카드 · 인생 설계</h3><p>본질적 성격(자신의 인생을 어떻게 설계해 나가야 하는 지를 보여줌)</p></div>
+      <div class="y"><span class="no">④</span><h3>연도 카드 · 올해의 흐름</h3><p>해당 연도 개인 성장과 변화를 나타내는 카드, 직면할 주요 이슈 및 발전 가능성</p></div>
+    </div>
+    <div class="flow">
+      <div class="ic">📈</div>
+      <div><h3>생애 3단계 연도카드 흐름 (1~90세)</h3><p>해마다 바뀌는 연도 카드를 그래프로 보고, 인생의 전환점과 주의할 해를 미리 확인해요.</p></div>
+      <div class="marks"><span><b style="color:#7d93ff">◆</b> 전환점 10·13번</span><span><b style="color:#ff7b7b">▲</b> 주의할 해 15·16·18번</span></div>
+    </div>
+  </section>
 
   <div id="result"></div>
 </div>
@@ -240,7 +334,8 @@ function render() {
 
   const soul = soulCard(y, m, d), door = doorCard(m, d), pers = personalityCard(y, m, d), yc = yearCard(Y, m, d);
   const who = name ? esc(name) + " 님" : "-";
-  const card = (l, n, cls = "") => `<div class="card ${cls}" data-l="${l}"><b>${n}</b><span>${cardName(n)}</span></div>`;
+  const card = (l, n, cls = "") => `<div class="card ${cls}" data-l="${l}"><img src="cards/art/${String(n).padStart(2,"0")}.jpg" alt=""><b>${n}</b><span>${cardName(n)}</span></div>`;
+  document.getElementById("intro").style.display = "none";
 
   document.getElementById("result").innerHTML = `
     <div class="sum">
